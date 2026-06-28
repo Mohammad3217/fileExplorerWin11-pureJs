@@ -8,84 +8,97 @@ const state = {
     expandedFolderIds: new Set(),
   },
 };
-////primitive oprations
-function addItem(type, whosParent, name) {
+function initializeState() {
+  let rootId = loadeRootId();
+  if (!rootId) rootId = addItem(null, null, "This PC");
+  state.rootId = rootId;
+  state.ui.currentFolderId = rootId;
+  state.ui.expandedFolderIds.add(rootId);
+  addItem(null,rootId,"Desktop")
+  addItem(null,rootId,"Downloads")
+  addItem(null,rootId,"Documents")
+  return rootId;
+}
+initializeState();
+
+//////////////primitive oprations
+export function addItem(type, parentId, name) {
   const item = {};
   item.id = crypto.randomUUID();
   item.itemType = type || "folder";
-  item.itemName = name || "untitle";
-  item.parentId = whosParent;
+  item.itemName = name.trim() || "untitle";
+  item.parentId = parentId;
   if (item.itemType == "folder") item.children = [];
   state.itemsById[item.id] = item;
   return item.id;
 }
-
-function removeItem(id) {
+export function removeItem(id) {
   // state.itemsById[id]?.children.forEach(childId => {
   //     removeItem(childId)
   // });
   delete state.itemsById[id];
 }
-
-function renameItem(id, newName) {
+export function renameItem(id, newName) {
   state.itemsById[id].itemName = newName;
 }
-function addChild(childId, whosParent, wherIndex) {
+export function addChild(parentId, childId, wherIndex) {
   if (wherIndex != undefined && wherIndex >= 0) {
-    state.itemsById[whosParent].children.splice(wherIndex, 0, childId);
+    state.itemsById[parentId].children.splice(wherIndex, 0, childId);
   } else {
-    state.itemsById[whosParent].children.push(childId);
+    state.itemsById[parentId].children.push(childId);
   }
 }
-function removeChild(folderId, childId) {
+export function removeChild(folderId, childId) {
   const indexInFolder = state.itemsById[folderId]?.children.findIndex(
     (id) => id == childId,
   );
-  //   removeItem(childId)
   state.itemsById[folderId].children.splice(indexInFolder, 1);
 }
-function updateParent() {}
+export function updateParent(id, newParentId) {
+  state.itemsById[id].parentId = newParentId;
+}
+/////////////primitive oprations
 
-// const item = state.itemsById[id];
-//   const parentId = item.parentId;
-//   const indexInParent = state.itemsById[parentId]?.children.findIndex(
-//     (childId) => childId == id,
-//   );
-//   state.itemsById[parentId].children.splice(indexInParent, 1);
-//   if (item.children?.length)
-//     item.children.forEach((childId) => removeItem(childId));
-
-// function moveItem(itemsId, folderId, targetFolderId) {
-//   const targetParentChildren = state.itemsById[targetFolderId]?.children;
-//   const parentChildren = state.itemsById[folderId]?.children;
-//   itemsId.forEach((itemId) => {
-//     targetParentChildren.push(itemId);
-//     parentChildren.findIndex((childId) => childId == itemId);
-//     parentChildren.splice(indexInParent, 1);
-//   });
-// }
-// function copyItems(itemsId, folderId){
-
-// }
-
-// function pasteItems(itemsIdArray, folderId) {
-//   const targetFolderChildren = state.itemsById[folderId]?.children;
-//   itemsIdArray.forEach((itemId) => {
-//     targetFolderChildren.findIndex((childId) => childId == itemId);
-//     targetFolderChildren.splice(indexInParent, 1);
-//   });
-// }
-
-// function openFolder(id) {
-//   if (state.itemsById[id].itemType == "folder") state.ui.currentFolderId = id;
-//   return state.itemsById[id];
-// }
-// function expanedFolder(id) {
-//   state.ui.expandedFolderIds.add(id);
-// }
-
-//  if (state.ui.currentFolderId == id) {
-//     state.ui.currentFolderId = parentId;
-//   }
-// state.ui.selectedItemsId.delete(id)
-//   state.ui.expandedFolderIds.delete(id)
+//////////////helper operation////////////////
+export function getItem(id) {
+  return state.itemsById[id];
+}
+export function isFolder(id) {
+  return getItem(id).itemType == "folder";
+}
+export function getItemName(id) {
+  return getItem(id).itemName;
+}
+export function getItemParentId(id) {
+  return getItem(id).parentId;
+}
+export function getChildren(itemId) {
+  return getItem(itemId)?.children;
+}
+export function hasChildName(parentId, name) {
+  return getChildren(parentId).some((id) => getItemName(id) === name);
+}
+export function isDescendant(targetFolderId, itemId) {
+  const parentId = getItemParentId(targetFolderId);
+  if (!parentId) return false;
+  if (parentId == itemId) return true;
+  return isDescendant(parentId, itemId);
+}
+export function recerciveRemoveItem(itemId) {
+  getChildren(itemId)?.forEach((id) => {
+    recerciveRemoveItem(id);
+  });
+  removeItem(itemId);
+}
+//////////////end helper////////////////
+//////////////ui api///////
+export function getRootId() {
+  return state.rootId;
+}
+export function getCurrentFolderId() {
+  return state.ui.currentFolderId;
+}
+export function getSearchedText() {
+  return state.ui.searchedText;
+}
+//////////////end ui api///////
