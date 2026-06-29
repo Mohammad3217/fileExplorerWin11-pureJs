@@ -4,7 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>File Explorer</title>
-    <link rel="shortcut icon" href="./images/windows-explorer.svg" type="image/svg">
+    <link
+      rel="shortcut icon"
+      href="./images/windows-explorer.svg"
+      type="image/svg"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -253,7 +258,7 @@
             class="flex items-center space-x-1 space-x-reverse px-2 py-1 hover:bg-winHover rounded text-winText transition-all duration-150"
           >
             <svg
-            class="size-4 me-1"
+              class="size-4 me-1"
               id="Capa_2"
               data-name="Capa 2"
               xmlns="http://www.w3.org/2000/svg"
@@ -473,7 +478,7 @@
       </div>
       <!-- //////////////////// -->
       <!-- ////////loading bar //////////// -->
-       <div class="relative shrink-0">
+      <div class="relative shrink-0">
         <div
           class="absolute top-0 left-0 right-0 h-[2px] bg-[#e0e0e0] overflow-hidden"
         >
@@ -510,12 +515,12 @@
       </div>
       <!-- //////////////////// -->
       <!-- //////////body////////// -->
-       <div class="flex-1 flex  ">
-         <!-- ////////left tree //////////// -->
+      <div class="flex-1 flex">
+        <!-- ////////left tree //////////// -->
         <div
           class="w-1/3 max-w-[250px] bg-[#fafafa] border-r border-winBorder overflow-y-auto p-2 win-scrollbar flex flex-col space-y-0.5 shrink-0 select-none"
         >
-          <div
+          <!-- <div 
             class="flex items-center space-x-2 space-x-reverse px-2 py-1 text-xs font-semibold text-winSecondaryText"
           >
             <svg
@@ -563,44 +568,44 @@
               Doc
             </div>
             <span>Documents</span>
-          </div>
-
+          </div> -->
+          <div class="" id="cuickAccessTree"></div>
           <div class="my-1 border-t border-winBorder opacity-60"></div>
-
-          <div
-            class="flex items-center space-x-2 space-x-reverse px-2 py-1 text-xs font-semibold text-winSecondaryText"
-          >
-            <div
-              class="w-3.5 h-3.5 border border-dashed border-gray-500 text-[7px] flex items-center justify-center text-gray-600 font-bold"
-              title="This PC Icon"
+          <div id="leftTree">
+            <!-- <div
+              class="flex items-center space-x-2 space-x-reverse px-2 py-1 text-xs font-semibold text-winSecondaryText"
             >
-              PC
+              <div
+                class="w-3.5 h-3.5   flex items-center justify-center"
+                title="This PC Icon"
+              >
+                <img class="object-cover me-1 -mt-1" src="images/this-pc.png"/>
+              </div>
+              <span>This PC</span>
             </div>
-            <span>This PC</span>
-          </div>
 
-          <div
-            class="flex items-center space-x-2 space-x-reverse px-4 py-1 rounded cursor-pointer hover:bg-winHover text-xs"
-          >
             <div
-              class="w-4 h-4 border border-dashed border-slate-500 text-[8px] flex items-center justify-center text-slate-600 font-bold"
-              title="Hard Drive Icon"
+              class="flex items-center space-x-2 space-x-reverse px-4 py-1 rounded cursor-pointer hover:bg-winHover text-xs"
             >
-              HDD
+              <div class="w-3.5 h-3.5 flex items-center justify-center"
+                title="Hard Drive Icon"
+              >
+                <img class="object-cover me-1 -mt-1" src="images/hard-drive-icon.png" />
+              </div>
+              <span>Local Disk (C:)</span>
             </div>
-            <span>Local Disk (C:)</span>
-          </div>
 
-          <div
-            class="flex items-center space-x-2 space-x-reverse px-4 py-1 rounded cursor-pointer hover:bg-winHover text-xs"
-          >
             <div
-              class="w-4 h-4 border border-dashed border-slate-500 text-[8px] flex items-center justify-center text-slate-600 font-bold"
-              title="Hard Drive Icon"
+              class="flex items-center space-x-2 space-x-reverse px-4 py-1 rounded cursor-pointer hover:bg-winHover text-xs"
             >
-              HDD
-            </div>
-            <span>Local Disk (D:)</span>
+              <div
+                class="w-4 h-4 border border-dashed border-slate-500 text-[8px] flex items-center justify-center text-slate-600 font-bold"
+                title="Hard Drive Icon"
+              >
+                HDD
+              </div>
+              <span>Local Disk (D:)</span>
+            </div> -->
           </div>
 
           <div class="my-1 border-t border-winBorder opacity-60"></div>
@@ -619,9 +624,11 @@
         </div>
         <!-- //////// left tree end//////////// -->
         <!-- ////////main view //////////// -->
-         <div class="flex-1 w-full  bg-winBg overflow-y-auto p-4 win-scrollbar relative">
+        <div
+          class="flex-1 w-full bg-winBg overflow-y-auto p-4 win-scrollbar relative"
+        >
           <!-- ////////list view ///////// -->
-          
+
           <div class="mb-8">
             <h3
               class="text-xs font-semibold text-winSecondaryText mb-2 border-b border-winBorder pb-1"
@@ -744,103 +751,106 @@
               </div>
             </div>
           </div>
-<!-- ////////card view ///////// -->
-          <div class="mb-8">
-            <h3
-              class="text-xs font-semibold text-winSecondaryText mb-3 border-b border-winBorder pb-1"
-            >
-              Grid View (نمایش کارتی/آیکون‌های بزرگ)
-            </h3>
-            <div class="grid grid-cols-4 gap-4">
-              <div
-                class="border border-transparent hover:border-winBorder hover:bg-winHover/50 p-3 rounded flex flex-col items-center text-center cursor-pointer group transition-all duration-150"
+          <!-- ////////card view ///////// -->
+          <div id="cardView">
+            <div class="mb-8" >
+              <h3
+                class="text-xs font-semibold text-winSecondaryText mb-3 border-b border-winBorder pb-1"
               >
+                Grid View (نمایش کارتی/آیکون‌های بزرگ)
+              </h3>
+              <div class="grid animate-pulse grid-cols-[repeat(auto-fill,minmax(100px,1fr))] gap-4">
                 <div
-                  class="w-12 h-12 bg-[#f7b731] rounded-md shadow-sm flex items-center justify-center mb-2"
+                  class="border border-transparent hover:border-winBorder hover:bg-winHover/50 p-3 rounded flex flex-col items-center text-center cursor-pointer group transition-all duration-150"
                 >
-                  <svg
-                    class="w-8 h-8 text-white"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
+                  <div
+                    class="w-12 h-12 bg-[#f7b731] rounded-md shadow-sm flex items-center justify-center mb-2"
                   >
-                    <path
-                      d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"
-                    ></path>
-                  </svg>
+                    <svg
+                      class="w-8 h-8 text-white"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <span class="text-xs text-winText font-normal truncate w-full"
+                    >Project Alpha</span
+                  >
+                  <span class="text-[10px] text-winSecondaryText"
+                    >پوشه فایل</span
+                  >
                 </div>
-                <span class="text-xs text-winText font-normal truncate w-full"
-                  >Project Alpha</span
-                >
-                <span class="text-[10px] text-winSecondaryText">پوشه فایل</span>
-              </div>
 
-              <div
-                class="border border-winBorder bg-winSelected/30 p-3 rounded flex flex-col items-center text-center cursor-pointer group transition-all duration-150"
-              >
                 <div
-                  class="w-12 h-12 bg-red-600 rounded-md shadow-sm flex items-center justify-center text-white font-bold text-sm mb-2"
+                  class="border border-winBorder bg-winSelected/30 p-3 rounded flex flex-col items-center text-center cursor-pointer group transition-all duration-150"
                 >
-                  PDF
+                  <div
+                    class="w-12 h-12 bg-red-600 rounded-md shadow-sm flex items-center justify-center text-white font-bold text-sm mb-2"
+                  >
+                    PDF
+                  </div>
+                  <span class="text-xs text-winText font-normal truncate w-full"
+                    >Annual_Report.pdf</span
+                  >
+                  <span class="text-[10px] text-winSecondaryText"
+                    >2.4 مگابایت</span
+                  >
                 </div>
-                <span class="text-xs text-winText font-normal truncate w-full"
-                  >Annual_Report.pdf</span
-                >
-                <span class="text-[10px] text-winSecondaryText"
-                  >2.4 مگابایت</span
-                >
-              </div>
 
-              <div
-                class="border border-transparent hover:border-winBorder hover:bg-winHover/50 p-3 rounded flex flex-col items-center text-center cursor-pointer group transition-all duration-150"
-              >
                 <div
-                  class="w-12 h-12 bg-blue-500 rounded-md shadow-sm flex items-center justify-center text-white font-bold text-sm mb-2"
+                  class="border border-transparent hover:border-winBorder hover:bg-winHover/50 p-3 rounded flex flex-col items-center text-center cursor-pointer group transition-all duration-150"
                 >
-                  IMG
+                  <div
+                    class="w-12 h-12 bg-blue-500 rounded-md shadow-sm flex items-center justify-center text-white font-bold text-sm mb-2"
+                  >
+                    IMG
+                  </div>
+                  <span class="text-xs text-winText font-normal truncate w-full"
+                    >Mockup_v2.png</span
+                  >
+                  <span class="text-[10px] text-winSecondaryText"
+                    >1.2 مگابایت</span
+                  >
                 </div>
-                <span class="text-xs text-winText font-normal truncate w-full"
-                  >Mockup_v2.png</span
-                >
-                <span class="text-[10px] text-winSecondaryText"
-                  >1.2 مگابایت</span
-                >
-              </div>
 
-              <div
-                class="border border-transparent hover:border-winBorder hover:bg-winHover/50 p-3 rounded flex flex-col items-center text-center cursor-pointer group transition-all duration-150"
-              >
                 <div
-                  class="w-12 h-12 bg-gray-400 rounded-md shadow-sm flex items-center justify-center text-white font-bold text-sm mb-2"
+                  class="border border-transparent hover:border-winBorder hover:bg-winHover/50 p-3 rounded flex flex-col items-center text-center cursor-pointer group transition-all duration-150"
                 >
-                  TXT
+                  <div
+                    class="w-12 h-12 bg-gray-400 rounded-md shadow-sm flex items-center justify-center text-white font-bold text-sm mb-2"
+                  >
+                    TXT
+                  </div>
+                  <span class="text-xs text-winText font-normal truncate w-full"
+                    >todo_list.txt</span
+                  >
+                  <span class="text-[10px] text-winSecondaryText"
+                    >15 کیلوبایت</span
+                  >
                 </div>
-                <span class="text-xs text-winText font-normal truncate w-full"
-                  >todo_list.txt</span
-                >
-                <span class="text-[10px] text-winSecondaryText"
-                  >15 کیلوبایت</span
-                >
               </div>
             </div>
           </div>
-<!-- ////////loading view ///////// -->
-
+          <!-- ////////loading view ///////// -->
         </div>
         <!-- ////////main view end//////////// -->
-    </div>
+      </div>
       <!-- ////////body end//////////// -->
       <!-- /////////footer /////////// -->
-        <div
+      <div
         class="h-6 mt-auto bg-[#f0f0f0] border-t border-winBorder flex items-center justify-between px-3 text-xs text-winSecondaryText shrink-0 select-none"
       >
         <div>3 items</div>
         <div>Selected 1 item | 2.39 MB</div>
       </div>
       <!-- //////////////////// -->
-
     </div>
   </body>
   <script src="js/storage.js"></script>
   <script src="js/state.js" type="module"></script>
   <script src="js/services.js" type="module"></script>
+  <script src="js/ui.js" type="module"></script>
 </html>

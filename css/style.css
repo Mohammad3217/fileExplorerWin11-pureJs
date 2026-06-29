@@ -1,0 +1,75 @@
+.tree-toggle {
+  display: none;
+}
+.tree-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.tree-toggle:checked ~ .tree-content {
+  max-height: 1000px;
+}
+.tree-toggle:checked ~ .tree-header .tree-arrow {
+  transform: rotate(90deg);
+}
+.tree-arrow {
+  transition: transform 0.3s ease;
+  display: inline-block;
+  font-size: 10px;
+}
+.tree-item {
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.15s;
+  padding: 4px 8px;
+}
+.tree-item:hover {
+  background: #e5e7eb;
+}
+.tree-indent {
+  margin-left: 0.5rem;
+  border-left: 1px solid #d0d0d077;
+}
+
+.expand-toggle {
+  display: none;
+}
+
+/* مخفی کردن محتوای داخلی به صورت پیش‌فرض */
+.expand-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+/* نمایش محتوا وقتی چک‌باکس تیک خورد */
+.expand-toggle:checked ~ .expand-content {
+  max-height: 1000px; /* عدد بزرگتر از ارتفاع کل محتوا */
+}
+
+/* چرخش فلش هنگام باز بودن */
+.expand-toggle:checked ~ .expand-header .arrow-icon {
+  transform: rotate(90deg);
+}
+
+.arrow-icon {
+  transition: transform 0.3s ease;
+  display: inline-block;
+  font-size: 10px;
+}
+
+/* استایل برای افکت hover آیتم‌ها */
+.nav-item {
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+.nav-item:hover {
+  background: #e5e7eb; /* gray-200 */
+}
+
+/* فضای داخلی برای تو رفتگی (indent) */
+.nested-content {
+  padding-left: 1.25rem; /* pr-5 */
+}
+

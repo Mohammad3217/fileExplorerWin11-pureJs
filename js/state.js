@@ -1,5 +1,5 @@
 const state = {
-  itemsById: {},
+  itemsById: Object.create(null),
   rootId: "",
   ui: {
     currentFolderId: "",
@@ -10,32 +10,48 @@ const state = {
 };
 function initializeState() {
   let rootId = loadeRootId();
-  if (!rootId) rootId = addItem(null, null, "This PC");
-  state.rootId = rootId;
-  state.ui.currentFolderId = rootId;
-  state.ui.expandedFolderIds.add(rootId);
-  addItem(null,rootId,"Desktop")
-  addItem(null,rootId,"Downloads")
-  addItem(null,rootId,"Documents")
-  return rootId;
+  let data = loadData();
+  if (rootId && data) {
+    state.itemsById = data;
+    state.rootId = rootId;
+    state.ui.currentFolderId = rootId;
+    state.ui.expandedFolderIds.add(rootId);
+  } else {
+    rootId = addItem(null, null, "This PC");
+    state.rootId = rootId;
+    state.ui.currentFolderId = rootId;
+    state.ui.expandedFolderIds.add(rootId);
+    
+    addItem(null, rootId, "Desktop");
+    
+    saveRootId(rootId);
+    saveData(state.itemsById);
+    return rootId;
+  }
 }
 initializeState();
 
 //////////////primitive oprations
-export function addItem(type, parentId, name) {
+export function getAllData() {
+  console.log(state.itemsById);
+  return state.itemsById;
+}
+function setAllData(allData) {
+  state.itemsById = allData;
+}
+export function addItem(type, parentId, name,icon="📄",itemSize=0) {
   const item = {};
   item.id = crypto.randomUUID();
   item.itemType = type || "folder";
   item.itemName = name.trim() || "untitle";
   item.parentId = parentId;
+  item.icon =(item.itemType == "folder")?"images/folder.svg": icon;
+  if (item.itemType != "folder")item.itemSize = itemSize || 0;
   if (item.itemType == "folder") item.children = [];
   state.itemsById[item.id] = item;
   return item.id;
 }
 export function removeItem(id) {
-  // state.itemsById[id]?.children.forEach(childId => {
-  //     removeItem(childId)
-  // });
   delete state.itemsById[id];
 }
 export function renameItem(id, newName) {
@@ -101,4 +117,32 @@ export function getCurrentFolderId() {
 export function getSearchedText() {
   return state.ui.searchedText;
 }
+export function getSelectedItemsId() {
+  return state.ui.selectedItemsId;
+}
+export function getExpanedFolderIds() {
+  return state.ui.expandedFolderIds;
+}
+export function changeCurrentFolderId(id) {
+  return (state.ui.currentFolderId = id);
+}
+export function changeSearchedText(newText) {
+  return (state.ui.searchedText = newText);
+}
+export function clearSelectedItems() {
+  state.ui.selectedItemsId.clear();
+}
+export function removeSelectedItem(itemId) {
+  state.ui.selectedItemsId.delete(itemId);
+}
+export function removeExpandedFolder(itemId) {
+  state.ui.expandedFolderIds.delete(itemId);
+}
+export function addSelectedItem(itemId) {
+  state.ui.selectedItemsId.add(itemId);
+}
+export function addExpandedFolder(itemId) {
+  state.ui.expandedFolderIds.add(itemId);
+}
+
 //////////////end ui api///////

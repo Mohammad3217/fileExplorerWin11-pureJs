@@ -1,5 +1,5 @@
 import * as repository from "./state.js";
-function createFolder(currentFolderId, folderName) {
+export function createFolder(currentFolderId, folderName) {
   if (typeof currentFolderId != "string" || typeof folderName != "string")
     return { ok: false, error: "INVALID_ARGIUMENTS" };
   if (!folderName?.trim()) return { ok: false, error: "EMPTY_FOLDERNAME" };
@@ -12,7 +12,7 @@ function createFolder(currentFolderId, folderName) {
   repository.addChild(currentFolderId, folderId);
   return { ok: true, id: folderId };
 }
-function moveItem(targetFolderId, itemId) {
+export function moveItem(targetFolderId, itemId) {
   if (typeof targetFolderId != "string" || typeof itemId != "string")
     return { ok: false, error: "INVALID_ARGIUMENTS" };
   if (!repository.getItem(targetFolderId) || !repository.getItem(itemId))
@@ -29,7 +29,7 @@ function moveItem(targetFolderId, itemId) {
   repository.updateParent(itemId, targetFolderId);
   return { ok: true };
 }
-function renameItem(itemId, newName) {
+export function renameItem(itemId, newName) {
   if (typeof newName != "string" || typeof itemId != "string")
     return { ok: false, error: "INVALID_ARGIUMENTS" };
   if (repository.hasChildName(repository.getItemParentId(itemId), newName))
@@ -37,7 +37,7 @@ function renameItem(itemId, newName) {
   repository.renameItem(itemId, newName);
   return { ok: true };
 }
-function deleteItem(itemId) {
+export function deleteItem(itemId) {
   if (typeof itemId != "string")
     return { ok: false, error: "INVALID_ARGIUMENTS" };
   if (repository.getRootId() == itemId)
@@ -53,3 +53,20 @@ function deleteItem(itemId) {
 function copyItem() {}
 function pasteItems() {}
 function search() {}
+//////////////////////tests
+createFolder(repository.getRootId(), "Desktop");
+createFolder(repository.getRootId(), "Downloads");
+createFolder(repository.getRootId(), "Documents");
+
+// let movie = createFolder(repository.getRootId(), "movie");
+// let Movie1 = createFolder(repository.getRootId(), "Movie1");
+// let Movie2 = createFolder(repository.getRootId(), "Movie2");
+// let Movie3 = createFolder(repository.getRootId(), "Movie3");
+// let Movie4 = createFolder(repository.getRootId(), "Movie4");
+// console.log(movie);
+
+// console.log(moveItem(Movie1?.id, Movie2?.id));
+// console.log(moveItem(Movie1?.id, Movie3?.id));
+// console.log(moveItem(Movie1?.id, Movie4?.id));
+// console.log(movie);
+
