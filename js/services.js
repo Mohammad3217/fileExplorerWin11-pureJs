@@ -57,16 +57,21 @@ function search() {}
 createFolder(repository.getRootId(), "Desktop");
 createFolder(repository.getRootId(), "Downloads");
 createFolder(repository.getRootId(), "Documents");
-
-// let movie = createFolder(repository.getRootId(), "movie");
+let movie;
+//  movie = createFolder(repository.getRootId(), "movie");
 // let Movie1 = createFolder(repository.getRootId(), "Movie1");
 // let Movie2 = createFolder(repository.getRootId(), "Movie2");
 // let Movie3 = createFolder(repository.getRootId(), "Movie3");
 // let Movie4 = createFolder(repository.getRootId(), "Movie4");
 // console.log(movie);
-
-// console.log(moveItem(Movie1?.id, Movie2?.id));
-// console.log(moveItem(Movie1?.id, Movie3?.id));
-// console.log(moveItem(Movie1?.id, Movie4?.id));
-// console.log(movie);
-
+if (movie&&movie?.id) {
+  
+  console.log(moveItem(movie?.id, Movie1?.id));
+  console.log(moveItem(movie?.id, Movie2?.id));
+  console.log(moveItem(movie?.id, Movie3?.id));
+  console.log(moveItem(movie?.id, Movie4?.id));
+  repository.changeCurrentFolderId(movie?.id);
+  repository.addExpandedFolder(movie?.id);
+  console.log(movie);
+}
+saveData(repository.getAllData())

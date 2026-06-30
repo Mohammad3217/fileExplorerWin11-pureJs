@@ -40,13 +40,16 @@ function createExpandableTree(container, treeData, options = {}) {
       if (node?.icon) {
         if (node?.icon.startsWith("<")) {
           // آیکون به صورت HTML
-          leftPart.innerHTML = node?.icon;
+          const span = document.createElement("span");
+          span.className = `w-4 h-4`;
+          span.innerHTML = node?.icon;
+          leftPart.appendChild(span);
         } else if (node?.icon.match(/\.(png|jpg|jpeg|svg|gif)$/i)) {
           // آیکون به صورت تصویر
           const img = document.createElement("img");
           img.src = node?.icon;
           img.className = "w-3.5 h-3.5 object-contain -mt-1";
-          img.alt = node?.itemName;
+          img.alt = node?.itemType;
           leftPart.appendChild(img);
         } else {
           // آیکون به صورت متن (مثل 📁)
@@ -187,9 +190,6 @@ function renderNetWorkTree() {
     },
   );
 }
-// renderQuickAccessTree()
-renderLeftTree();
-// renderNetWorkTree()
 
 const cardViewElement = document.getElementById("cardView");
 function renderCardView() {
@@ -197,7 +197,8 @@ function renderCardView() {
   const currentFolderChilds = repository.getChildren(currentFolderId);
   if (currentFolderChilds?.length >= 0) {
     const cardView = document.createElement("div");
-    cardView.className = "grid grid-cols-[repeat(auto-fill,minmax(100px,1fr))]  gap-4";
+    cardView.className =
+      "grid grid-cols-[repeat(auto-fill,minmax(100px,1fr))]  gap-4";
 
     const cards = repository
       .getChildren(currentFolderId)
@@ -220,14 +221,16 @@ function createCard(childId) {
   if (data?.icon) {
     if (data?.icon.startsWith("<")) {
       // آیکون به صورت HTML
-      icon.innerHTML = node?.icon;
+      icon.className =
+        "w-12 h-12 object-contain  flex items-center justify-center mb-2";
+      icon.innerHTML = data?.icon;
     } else if (data?.icon.match(/\.(png|jpg|jpeg|svg|gif)$/i)) {
       // آیکون به صورت تصویر
       const img = document.createElement("img");
       img.src = data?.icon;
       img.className =
         "w-12 h-12 object-contain  flex items-center justify-center mb-2";
-      img.alt = data?.itemName;
+      img.alt = data?.itemType;
       icon.appendChild(img);
     } else {
       // آیکون به صورت متن (مثل 📁)
@@ -242,8 +245,47 @@ function createCard(childId) {
   title.textContent = data?.itemName;
   const detale = document.createElement("span");
   detale.className = "text-[10px] text-winSecondaryText";
-  detale.textContent = repository.isFolder(childId)? "":data?.itemType.toUpperCase();
+  detale.textContent = repository.isFolder(childId)
+    ? ""
+    : data?.itemType.toUpperCase();
   cardItem.replaceChildren(icon, title, detale);
   return cardItem;
 }
+
+const breadcrumb = document.getElementById("breadcrumb");
+function renderBreadcrumb() {
+  const currentFolderId = repository.getCurrentFolderId();
+  if (currentFolderId == repository.getRootId()) {
+    breadcrumb.innerHTML = `<span class="hover:bg-winHover px-1 rounded cursor-pointer text-winText" >This PC</span >`;
+  } else {
+    const spans = createBreadcrumb(currentFolderId);
+    breadcrumb.replaceChildren(spans);
+  }
+}
+function createBreadcrumb(currentFolderId) {
+  let parentId = currentFolderId;
+  const fragment = document.createDocumentFragment();
+  function recerciveBreadcrumb(folderId) {
+    const divideSpan = document.createElement("span");
+    divideSpan.innerHTML = "&gt;";
+    const span = document.createElement("span");
+    span.className =
+      "hover:bg-winHover px-1 rounded cursor-pointer text-winText";
+    span.textContent = repository.getItemName(folderId);
+    if (folderId != repository.getRootId()) {
+      return [divideSpan, span];
+    }
+    return [span];
+  }
+  do {
+    fragment.prepend(...recerciveBreadcrumb(parentId));
+    parentId = repository.getItemParentId(parentId);
+  } while (parentId);
+  return fragment;
+}
+// //////////first render ????????????
 renderCardView();
+// renderQuickAccessTree()
+renderLeftTree();
+// renderNetWorkTree()
+renderBreadcrumb();
