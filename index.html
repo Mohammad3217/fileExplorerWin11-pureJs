@@ -10,6 +10,15 @@
       type="image/svg"
     />
     <link rel="stylesheet" href="./css/style.css" />
+    <!-- <link
+      rel="stylesheet"
+      href="https://lib.arvancloud.ir/tailwindcss/2.2.9/base.css"
+    /> -->
+    <!-- <script
+      src="https://lib.arvancloud.ir/tailwindcss/3.2.7/tailwind.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script> -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -183,61 +192,65 @@
         class="h-12 bg-[#f3f3f3] border-b border-winBorder flex items-center justify-between px-3 gap-2 shrink-0"
       >
         <div class="flex items-center space-x-1 space-x-reverse">
-          <button
-            class="p-1.5 hover:bg-winHover rounded disabled:opacity-30 text-winText"
-            disabled
-          >
-            <svg
-              class="w-4 h-4 transform rotate-180"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+          <div id="navigationBTNs" class="flex ">
+            <button
+              class="p-1.5 hover:bg-winHover rounded disabled:opacity-30 text-winText"
+              disabled
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2.5"
-                d="M9 5l7 7-7 7"
-              ></path>
-            </svg>
-          </button>
-          <button
-            class="p-1.5 hover:bg-winHover rounded disabled:opacity-30 text-winText"
-            disabled
-          >
-            <svg
-              class="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+              <svg
+                class="w-4 h-4 transform rotate-180"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  d="M9 5l7 7-7 7"
+                ></path>
+              </svg>
+            </button>
+            <button
+              class="p-1.5 hover:bg-winHover rounded disabled:opacity-30 text-winText"
+              disabled
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2.5"
-                d="M9 5l7 7-7 7"
-              ></path>
-            </svg>
-          </button>
-          <button class="p-1.5 hover:bg-winHover rounded text-winText">
-            <svg
-              class="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  d="M9 5l7 7-7 7"
+                ></path>
+              </svg>
+            </button>
+            <button
+              id="getParentFolder"
+              class="p-1.5 hover:bg-winHover rounded text-winText"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2.5"
-                d="M5 15l7-7 7 7"
-              ></path>
-            </svg>
-          </button>
-          <!-- ////////////loading button///////////// -->
-          <!-- <button class=" p-1.5 hover:bg-winHover rounded text-winText group">
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.5"
+                  d="M5 15l7-7 7 7"
+                ></path>
+              </svg>
+            </button>
+            <!-- ////////////loading button///////////// -->
+            <!-- <button class=" p-1.5 hover:bg-winHover rounded text-winText group">
             <svg
-              class="w-4 h-4 animate-spin text-winAccent group-hover:text-winText"
+            class="w-4 h-4 animate-spin text-winAccent group-hover:text-winText"
               fill="none"
               viewBox="0 0 24 24"
               stroke-width="1.5"
@@ -250,11 +263,12 @@
               />
             </svg>
           </button> -->
-          <!-- //////////////////// -->
-
+            <!-- //////////////////// -->
+          </div>
           <div class="h-5 w-[1px] bg-winBorder mx-1"></div>
 
           <button
+          id="creatNewFolderBTN"
             class="flex items-center space-x-1 space-x-reverse px-2 py-1 hover:bg-winHover rounded text-winText transition-all duration-150"
           >
             <svg
@@ -495,11 +509,109 @@
             class="flex-1 h-full border border-winBorder rounded bg-white flex items-center px-2 space-x-2 text-xs text-[#1a1a1a]"
           >
             <div
-              class="w-3.5 h-3.5 border border-dashed border-amber-500 text-[8px] flex items-center justify-center text-amber-600 font-bold"
+              class="w-5 h-5 flex items-center justify-center text-amber-600 font-bold"
             >
-              Fol
+              <svg
+                class="size-4 me-1"
+                id="Capa_2"
+                data-name="Capa 2"
+                xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 106.63 104.31"
+              >
+                <defs>
+                  <style>
+                    .cls-1 {
+                      fill: url(#Degradado_sin_nombre_57-2);
+                    }
+
+                    .cls-2 {
+                      fill: url(#Degradado_sin_nombre_17);
+                    }
+
+                    .cls-3 {
+                      fill: #3a96dd;
+                      filter: url(#drop-shadow-1);
+                    }
+
+                    .cls-4 {
+                      fill: url(#Degradado_sin_nombre_57);
+                    }
+                  </style>
+                  <linearGradient
+                    id="Degradado_sin_nombre_57"
+                    data-name="Degradado sin nombre 57"
+                    x1="53.32"
+                    y1="84.9"
+                    x2="53.32"
+                    y2="62.39"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop offset="0" stop-color="#f0b92d" />
+                    <stop offset=".43" stop-color="#f5c548" />
+                    <stop offset="1" stop-color="#feda74" />
+                  </linearGradient>
+                  <linearGradient
+                    id="Degradado_sin_nombre_57-2"
+                    data-name="Degradado sin nombre 57"
+                    x1="53.31"
+                    x2="53.31"
+                    y2="9.07"
+                    xlink:href="#Degradado_sin_nombre_57"
+                  />
+                  <filter
+                    id="drop-shadow-1"
+                    x="2.27"
+                    y="29.31"
+                    width="102"
+                    height="75"
+                    filterUnits="userSpaceOnUse"
+                  >
+                    <feOffset dx="0" dy="0" />
+                    <feGaussianBlur result="blur" stdDeviation="5" />
+                    <feFlood flood-color="#000" flood-opacity=".1" />
+                    <feComposite in2="blur" operator="in" />
+                    <feComposite in="SourceGraphic" />
+                  </filter>
+                  <linearGradient
+                    id="Degradado_sin_nombre_17"
+                    data-name="Degradado sin nombre 17"
+                    x1="26.19"
+                    y1="17.93"
+                    x2="26.19"
+                    y2="0"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop offset="0" stop-color="#d18b00" />
+                    <stop offset=".16" stop-color="#d59100" />
+                    <stop offset=".54" stop-color="#dd9b00" />
+                    <stop offset="1" stop-color="#e09f00" />
+                  </linearGradient>
+                </defs>
+                <g id="Capa_3" data-name="Capa 3">
+                  <path
+                    class="cls-4"
+                    d="M35.71,62.39v22.51h35.22v-22.51h-35.22Z"
+                  />
+                  <path
+                    class="cls-1"
+                    d="M106.63,14.91v64.14c0,3.23-2.62,5.85-5.85,5.85h-11.75v-30.09c0-5.52-4.48-10-10-10H27.59c-5.53,0-10,4.48-10,10v30.09H5.85c-3.23,0-5.85-2.62-5.85-5.85V17.93h41.12c.95,0,1.88-.31,2.64-.89.06-.04.12-.09.18-.14l.12-.11h0s8.31-7.72,8.31-7.72h48.41c3.23,0,5.84,2.62,5.84,5.84Z"
+                  />
+                  <path
+                    class="cls-3"
+                    d="M89.03,54.81v34.17h-18.1v-26.59h-35.22v26.59h-18.12v-34.17c0-5.52,4.47-10,10-10h51.44c5.52,0,10,4.48,10,10Z"
+                  />
+                  <path
+                    class="cls-2"
+                    d="M52.38,9.07l-8.31,7.71h0c-.1.1-.2.18-.3.26-.76.58-1.69.89-2.64.89H0V6.05C0,2.71,2.71,0,6.05,0h34.08c1.73,0,3.4.66,4.67,1.84,2.53,2.41,5.05,4.82,7.58,7.23Z"
+                  />
+                </g>
+              </svg>
             </div>
-            <div class="flex items-center space-x-1 text-winSecondaryText">
+            <div
+              id="breadcrumb"
+              class="flex items-center space-x-1 text-winSecondaryText"
+            >
               <span
                 class="hover:bg-winHover px-1 rounded cursor-pointer text-winText"
                 >This PC</span
@@ -753,13 +865,15 @@
           </div>
           <!-- ////////card view ///////// -->
           <div id="cardView">
-            <div class="mb-8" >
+            <div class="mb-8">
               <h3
                 class="text-xs font-semibold text-winSecondaryText mb-3 border-b border-winBorder pb-1"
               >
                 Grid View (نمایش کارتی/آیکون‌های بزرگ)
               </h3>
-              <div class="grid animate-pulse grid-cols-[repeat(auto-fill,minmax(100px,1fr))] gap-4">
+              <div
+                class="grid animate-pulse grid-cols-[repeat(auto-fill,minmax(100px,1fr))] gap-4"
+              >
                 <div
                   class="border border-transparent hover:border-winBorder hover:bg-winHover/50 p-3 rounded flex flex-col items-center text-center cursor-pointer group transition-all duration-150"
                 >
@@ -853,4 +967,6 @@
   <script src="js/state.js" type="module"></script>
   <script src="js/services.js" type="module"></script>
   <script src="js/ui.js" type="module"></script>
+  <script src="js/controlers.js" type="module"></script>
+  <script src="js/events.js" type="module"></script>
 </html>

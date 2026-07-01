@@ -1,4 +1,30 @@
 import * as repository from "./state.js";
+const navigationBTNs = document.getElementById("navigationBTNs");
+export function renderNavigationBTN() {
+  const div = document.createElement("div");
+  div.className = "flex";
+  const getParentBTN = document.createElement("button");
+  const styles =
+    "p-1.5 hover:bg-winHover rounded disabled:opacity-30 text-winText";
+  getParentBTN.className = styles;
+  getParentBTN.disabled =
+    repository.getRootId() == repository.getCurrentFolderId();
+  getParentBTN.id = "getParentFolder";
+  getParentBTN.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" >  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7" ></path> </svg>`;
+  const getBackward = document.createElement("button");
+  getBackward.className = styles;
+  getBackward.disabled = true; //repository.getRootId()==repository.getCurrentFolderId()
+  getBackward.innerHTML = `<svg class="w-4 h-4 transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" > <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" ></path> </svg>`;
+  const getForward = document.createElement("button");
+  getForward.className = styles;
+  getForward.disabled = true; //repository.getRootId()==repository.getCurrentFolderId()
+  getForward.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" > <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" ></path> </svg>`;
+  const loading = document.createElement("button");
+  loading.className = styles + " opacity-0";
+  loading.innerHTML = `<svg class="w-4 h-4 animate-spin text-winAccent group-hover:text-winText" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" ><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>`;
+  div.replaceChildren(getBackward, getForward, getParentBTN, loading);
+  navigationBTNs.replaceChildren(div);
+}
 
 function createExpandableTree(container, treeData, options = {}) {
   const {
@@ -6,7 +32,7 @@ function createExpandableTree(container, treeData, options = {}) {
     rootIcon = "images/this-pc.png",
     indentClass = "pr-5",
     itemClass = "nav-item",
-    openItems = new Set(), // آرایه‌ای از idهایی که باید باز باشند
+    openItems = new Set(),
   } = options;
 
   // تابع بازگشتی برای ساخت هر گره
@@ -29,7 +55,7 @@ function createExpandableTree(container, treeData, options = {}) {
 
       // هدر
       const header = document.createElement("label");
-      header.className = `tree-header flex sticky items-center justify-between tree-item text-xs`;
+      header.className = `tree-header flex sticky items-center justify-between tree-item ${repository.getCurrentFolderId() == node.id ? " bg-winSelected/40" : ""} hover:bg-winHover text-xs`;
       header.setAttribute("for", checkbox.id);
 
       // بخش چپ هدر (آیکون + عنوان)
@@ -70,7 +96,7 @@ function createExpandableTree(container, treeData, options = {}) {
       if (node?.children && node?.children.length > 0) {
         const arrow = document.createElement("span");
         arrow.className = "tree-arrow text-gray-400";
-        arrow.textContent = ">";
+        arrow.innerHTML = `<svg class="w-3 h-3 text-winSecondaryText transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" ><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>`;
         header.appendChild(arrow);
       }
 
@@ -109,7 +135,7 @@ function createExpandableTree(container, treeData, options = {}) {
   rootCheckbox.id = "tree-root";
   rootCheckbox.className = "tree-toggle";
   rootCheckbox.checked = true; // همیشه باز
-  rootWrapper.appendChild(rootCheckbox);
+  rootWrapper.replaceChildren(rootCheckbox);
 
   // هدر ریشه
   const rootHeader = document.createElement("label");
@@ -133,7 +159,7 @@ function createExpandableTree(container, treeData, options = {}) {
 
   const rootArrow = document.createElement("span");
   rootArrow.className = "tree-arrow text-gray-500";
-  rootArrow.textContent = ">"; //  برای نشان دادن باز بودن
+  rootArrow.innerHTML = `<svg class="w-3 h-3 text-winSecondaryText transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" > <path stroke-linecapround" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" ></path></svg>`; //  برای نشان دادن باز بودن
   rootHeader.appendChild(rootArrow);
 
   rootWrapper.appendChild(rootHeader);
@@ -151,13 +177,13 @@ function createExpandableTree(container, treeData, options = {}) {
   rootWrapper.appendChild(rootContent);
 
   // اضافه کردن کل درخت به container
-  container.appendChild(rootWrapper);
+  container.replaceChildren(rootWrapper);
 }
 
 // استفاده
 const leftTree = document.getElementById("leftTree");
 const cuickAccessTree = document.getElementById("cuickAccessTree");
-function renderLeftTree() {
+export function renderLeftTree() {
   createExpandableTree(
     leftTree,
     repository.getChildren(repository.getRootId()),
@@ -168,7 +194,7 @@ function renderLeftTree() {
     },
   );
 }
-function renderQuickAccessTree() {
+export function renderQuickAccessTree() {
   createExpandableTree(
     cuickAccessTree,
     repository.getChildren(repository.getRootId()),
@@ -179,7 +205,7 @@ function renderQuickAccessTree() {
     },
   );
 }
-function renderNetWorkTree() {
+export function renderNetWorkTree() {
   createExpandableTree(
     cuickAccessTree,
     repository.getChildren(repository.getRootId()),
@@ -192,13 +218,13 @@ function renderNetWorkTree() {
 }
 
 const cardViewElement = document.getElementById("cardView");
-function renderCardView() {
+export function renderCardView() {
   const currentFolderId = repository.getCurrentFolderId();
   const currentFolderChilds = repository.getChildren(currentFolderId);
-  if (currentFolderChilds?.length >= 0) {
+  if (currentFolderChilds?.length > 0) {
     const cardView = document.createElement("div");
     cardView.className =
-      "grid grid-cols-[repeat(auto-fill,minmax(100px,1fr))]  gap-4";
+      "grid grid-cols-[repeat(auto-fill,minmax(100px,1fr))] my-8 gap-4";
 
     const cards = repository
       .getChildren(currentFolderId)
@@ -207,16 +233,18 @@ function renderCardView() {
     cardViewElement.replaceChildren(cardView);
   } else {
     const emptyView = document.createElement("div");
-    emptyView.className = " flex justify-center items-center";
+    emptyView.className = " flex justify-center  my-8 items-center";
     emptyView.textContent = "پوشه خالی است";
     cardViewElement.replaceChildren(emptyView);
   }
 }
 function createCard(childId) {
   const data = repository.getItem(childId);
+  const selected = repository.getSelectedItemsId();
   const cardItem = document.createElement("div");
-  cardItem.className =
-    "border border-transparent hover:border-winBorder hover:bg-winHover/50 p-3 rounded flex flex-col items-center text-center cursor-pointer group transition-all duration-150";
+  cardItem.id = `cardItem_${data.id}`;
+  cardItem.className = `folder border  p-3 rounded flex flex-col items-center text-center cursor-pointer group transition-all duration-150 
+    ${selected.has(data.id) ? " bg-winSelected/50 hover:bg-winSelected/70 border-winSelected" : "border-transparent hover:border-winBorder hover:bg-winHover/50"}`;
   const icon = document.createElement("div");
   if (data?.icon) {
     if (data?.icon.startsWith("<")) {
@@ -253,7 +281,7 @@ function createCard(childId) {
 }
 
 const breadcrumb = document.getElementById("breadcrumb");
-function renderBreadcrumb() {
+export function renderBreadcrumb() {
   const currentFolderId = repository.getCurrentFolderId();
   if (currentFolderId == repository.getRootId()) {
     breadcrumb.innerHTML = `<span class="hover:bg-winHover px-1 rounded cursor-pointer text-winText" >This PC</span >`;
@@ -267,10 +295,11 @@ function createBreadcrumb(currentFolderId) {
   const fragment = document.createDocumentFragment();
   function recerciveBreadcrumb(folderId) {
     const divideSpan = document.createElement("span");
-    divideSpan.innerHTML = "&gt;";
+    divideSpan.innerHTML = `<svg class="w-3 h-3 text-winSecondaryText transform rotate-180" fill="none"  stroke="currentColor" viewBox="0 0 24 24" > <path  stroke-linecap="round" stroke-linejoin="round"  stroke-width="2"  d="M15 19l-7-7 7-7" ></path></svg>`;
     const span = document.createElement("span");
+    span.id = `breadcrumb_${folderId}`;
     span.className =
-      "hover:bg-winHover px-1 rounded cursor-pointer text-winText";
+      "breadcrumb_span hover:bg-winHover px-1 rounded cursor-pointer text-winText";
     span.textContent = repository.getItemName(folderId);
     if (folderId != repository.getRootId()) {
       return [divideSpan, span];
@@ -283,9 +312,76 @@ function createBreadcrumb(currentFolderId) {
   } while (parentId);
   return fragment;
 }
+export function createCuntextMenu() {
+  // <div class="top-10 left-12 w-56 bg-white/95 backdrop-blur border border-winBorder rounded-lg shadow-xl py-1 z-40 text-xs text-winText">
+  //   <div class="flex items-center justify-between px-3 py-1.5 hover:bg-winHover cursor-pointer">
+  //     <span class="font-normal">View</span>
+  //     <svg
+  //       class="w-3 h-3 text-winSecondaryText transform rotate-180"
+  //       fill="none"
+  //       stroke="currentColor"
+  //       viewBox="0 0 24 24"
+  //     >
+  //       <path
+  //         stroke-linecap="round"
+  //         stroke-linejoin="round"
+  //         stroke-width="2"
+  //         d="M15 19l-7-7 7-7"
+  //       ></path>
+  //     </svg>
+  //   </div>
+  //   <div class="flex items-center justify-between px-3 py-1.5 hover:bg-winHover cursor-pointer">
+  //     <span class="font-normal">Sort by</span>
+  //     <svg
+  //       class="w-3 h-3 text-winSecondaryText transform rotate-180"
+  //       fill="none"
+  //       stroke="currentColor"
+  //       viewBox="0 0 24 24"
+  //     >
+  //       <path
+  //         stroke-linecap="round"
+  //         stroke-linejoin="round"
+  //         stroke-width="2"
+  //         d="M15 19l-7-7 7-7"
+  //       ></path>
+  //     </svg>
+  //   </div>
+  //   <div class="px-3 py-1.5 hover:bg-winHover cursor-pointer">Refresh</div>
+
+  //   <div class="my-1 border-t border-winBorder/60"></div>
+
+  //   <div class="flex items-center justify-between px-3 py-1.5 hover:bg-winHover cursor-pointer">
+  //     <span class="font-normal">New</span>
+  //     <svg
+  //       class="w-3 h-3 text-winSecondaryText transform rotate-180"
+  //       fill="none"
+  //       stroke="currentColor"
+  //       viewBox="0 0 24 24"
+  //     >
+  //       <path
+  //         stroke-linecap="round"
+  //         stroke-linejoin="round"
+  //         stroke-width="2"
+  //         d="M15 19l-7-7 7-7"
+  //       ></path>
+  //     </svg>
+  //   </div>
+
+  //   <div class="my-1 border-t border-winBorder/60"></div>
+
+  //   <div class="px-3 py-1.5 hover:bg-winHover cursor-pointer opacity-40">
+  //     Paste
+  //   </div>
+  //   <div class="px-3 py-1.5 hover:bg-winHover cursor-pointer font-medium">
+  //     Properties
+  //   </div>
+  // </div>;
+}
+export function renderModal() {}
 // //////////first render ????????????
 renderCardView();
 // renderQuickAccessTree()
 renderLeftTree();
 // renderNetWorkTree()
 renderBreadcrumb();
+renderNavigationBTN();
