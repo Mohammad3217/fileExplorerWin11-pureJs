@@ -19,11 +19,14 @@ export function renderNavigationBTN() {
   getForward.className = styles;
   getForward.disabled = true; //repository.getRootId()==repository.getCurrentFolderId()
   getForward.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" > <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" ></path> </svg>`;
-  const loading = document.createElement("button");
-  loading.className = styles + " opacity-0";
-  loading.innerHTML = `<svg class="w-4 h-4 animate-spin text-winAccent group-hover:text-winText" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" ><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>`;
-  div.replaceChildren(getBackward, getForward, getParentBTN, loading);
+  div.replaceChildren(getBackward, getForward, getParentBTN);
   navigationBTNs.replaceChildren(div);
+}
+const navOprationBTNs = document.getElementById("navOprationBTNs");
+export function renderNavOprationBTNs() {
+  navOprationBTNs.style.opacity = repository.getSelectedItemsId().size
+    ? 1
+    : 0.4;
 }
 
 function createExpandableTree(container, treeData, options = {}) {
@@ -40,7 +43,7 @@ function createExpandableTree(container, treeData, options = {}) {
     const node = repository.getItem(nodeId);
     if (node) {
       const wrapper = document.createElement("div");
-      wrapper.className = "relative";
+      wrapper.className = " wrapper relative";
 
       // آیا این گره باید باز باشد؟
       const isOpen = openItems.has(node?.id) || openItems.has(node?.itemName);
@@ -48,7 +51,7 @@ function createExpandableTree(container, treeData, options = {}) {
       // چک‌باکس مخفی
       const checkbox = document.createElement("input");
       checkbox.type = "checkbox";
-      checkbox.id = `tree-${node?.id}`;
+      checkbox.id = `tree_${node?.id}`;
       checkbox.className = "tree-toggle";
       if (isOpen) checkbox.checked = true;
       wrapper.appendChild(checkbox);
@@ -347,9 +350,7 @@ export function createCuntextMenu() {
   //     </svg>
   //   </div>
   //   <div class="px-3 py-1.5 hover:bg-winHover cursor-pointer">Refresh</div>
-
   //   <div class="my-1 border-t border-winBorder/60"></div>
-
   //   <div class="flex items-center justify-between px-3 py-1.5 hover:bg-winHover cursor-pointer">
   //     <span class="font-normal">New</span>
   //     <svg
@@ -366,9 +367,7 @@ export function createCuntextMenu() {
   //       ></path>
   //     </svg>
   //   </div>
-
   //   <div class="my-1 border-t border-winBorder/60"></div>
-
   //   <div class="px-3 py-1.5 hover:bg-winHover cursor-pointer opacity-40">
   //     Paste
   //   </div>
@@ -377,11 +376,30 @@ export function createCuntextMenu() {
   //   </div>
   // </div>;
 }
-export function renderModal() {}
+
+const itemsCount = document.getElementById("itemsCount");
+export function renderItemCount() {
+  itemsCount.textContent = `${repository.getChildren(repository.getCurrentFolderId())?.length || 0} items`;
+}
+const countItemSelected = document.getElementById("countItemSelected");
+export function renderCountItemSelected() {
+  countItemSelected.textContent = `Selected ${repository.getSelectedItemsId()?.size || 0} item`;
+}
+const toast = document.getElementById("toast");
+export function showToast(message) {
+  console.log(message);
+  toast.style.height = "36px";
+  setTimeout(() => {
+    toast.style.height = "0px";
+  }, 5000);
+}
 // //////////first render ????????????
 renderCardView();
+renderNavOprationBTNs();
 // renderQuickAccessTree()
 renderLeftTree();
+renderItemCount();
+renderCountItemSelected();
 // renderNetWorkTree()
 renderBreadcrumb();
 renderNavigationBTN();

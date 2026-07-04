@@ -10,6 +10,7 @@
       type="image/svg"
     />
     <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/modal.css" />
     <!-- <link
       rel="stylesheet"
       href="https://lib.arvancloud.ir/tailwindcss/2.2.9/base.css"
@@ -192,7 +193,7 @@
         class="h-12 bg-[#f3f3f3] border-b border-winBorder flex items-center justify-between px-3 gap-2 shrink-0"
       >
         <div class="flex items-center space-x-1 space-x-reverse">
-          <div id="navigationBTNs" class="flex ">
+          <div id="navigationBTNs" class="flex">
             <button
               class="p-1.5 hover:bg-winHover rounded disabled:opacity-30 text-winText"
               disabled
@@ -268,7 +269,7 @@
           <div class="h-5 w-[1px] bg-winBorder mx-1"></div>
 
           <button
-          id="creatNewFolderBTN"
+            id="creatNewFolderBTN"
             class="flex items-center space-x-1 space-x-reverse px-2 py-1 hover:bg-winHover rounded text-winText transition-all duration-150"
           >
             <svg
@@ -373,96 +374,85 @@
 
           <div class="h-5 w-[1px] bg-winBorder mx-1"></div>
 
-          <button
-            class="p-1.5 hover:bg-winHover rounded text-winText"
-            title="Cut"
+          <div
+            class="flex transition-opacity duration-300"
+            id="navOprationBTNs"
           >
-            <svg
-              class="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+            <button
+              class="p-1.5 hover:bg-winHover rounded text-winText"
+              title="Cut"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 11-4.243 4.243 3 3 0 014.243-4.243zm0-5.758a3 3 0 11-4.243-4.243 3 3 0 014.243 4.243z"
-              ></path>
-            </svg>
-          </button>
-          <button
-            class="p-1.5 hover:bg-winHover rounded text-winText"
-            title="Copy"
-          >
-            <svg
-              class="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 11-4.243 4.243 3 3 0 014.243-4.243zm0-5.758a3 3 0 11-4.243-4.243 3 3 0 014.243 4.243z"
+                ></path>
+              </svg>
+            </button>
+            <button
+              class="p-1.5 hover:bg-winHover rounded text-winText"
+              title="Copy"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M8 7v8a2 2 0 002 2h6M8 7a2 2 0 012-2h4a2 2 0 012 2v8a2 2 0 01-2 2H10a2 2 0 01-2-2V7z"
-              ></path>
-            </svg>
-          </button>
-          <button
-            class="p-1.5 hover:bg-winHover rounded text-winText"
-            title="Rename"
-          >
-            <svg
-              class="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8 7v8a2 2 0 002 2h6M8 7a2 2 0 012-2h4a2 2 0 012 2v8a2 2 0 01-2 2H10a2 2 0 01-2-2V7z"
+                ></path>
+              </svg>
+            </button>
+            <button
+              id="renameBTN"
+              class="p-1.5 hover:bg-winHover rounded text-winText"
+              title="Rename"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-              ></path>
-            </svg>
-          </button>
-          <button
-            class="p-1.5 hover:bg-winHover rounded text-winText"
-            title="Delete"
-          >
-            <svg
-              class="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                ></path>
+              </svg>
+            </button>
+            <button
+              id="removeBTN"
+              class="p-1.5 hover:bg-winHover rounded text-winText"
+              title="Delete"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-4v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-              ></path>
-            </svg>
-          </button>
-
-          <div class="h-5 w-[1px] bg-winBorder mx-1"></div>
-
-          <button class="p-1.5 hover:bg-winHover rounded text-winText">
-            <svg
-              class="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"
-              ></path>
-            </svg>
-          </button>
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-4v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                ></path>
+              </svg>
+            </button>
+          </div>
         </div>
 
         <div class="w-60 relative">
@@ -493,12 +483,10 @@
       <!-- //////////////////// -->
       <!-- ////////loading bar //////////// -->
       <div class="relative shrink-0">
-        <div
-          class="absolute top-0 left-0 right-0 h-[2px] bg-[#e0e0e0] overflow-hidden"
-        >
+        <div id="toast" class="overflow-hidden  transition-all duration-150 h-0 ">
           <div
-            class="h-full bg-winAccent w-1/3 animate-[pulse_1.5s_infinite]"
-          ></div>
+            class=" bg-amber-200/40 px-8 h-full pt-1 flex items-center truncate text-xs text-(--winAccent) border border-amber-600/40"
+          >already exist</div>
         </div>
 
         <div
@@ -957,8 +945,8 @@
       <div
         class="h-6 mt-auto bg-[#f0f0f0] border-t border-winBorder flex items-center justify-between px-3 text-xs text-winSecondaryText shrink-0 select-none"
       >
-        <div>3 items</div>
-        <div>Selected 1 item | 2.39 MB</div>
+        <div id="itemsCount">3 items</div>
+        <div id="countItemSelected">Selected 1 item | 2.39 MB</div>
       </div>
       <!-- //////////////////// -->
     </div>
@@ -969,4 +957,5 @@
   <script src="js/ui.js" type="module"></script>
   <script src="js/controlers.js" type="module"></script>
   <script src="js/events.js" type="module"></script>
+  <script src="js/modal.js" type="module"></script>
 </html>

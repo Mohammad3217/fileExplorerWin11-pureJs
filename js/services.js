@@ -49,6 +49,7 @@ export function deleteItem(itemId) {
     repository.removeChild(repository.getItemParentId(itemId), itemId);
     repository.removeItem(itemId);
   }
+  return { ok: true };
 }
 function copyItem() {}
 function pasteItems() {}
