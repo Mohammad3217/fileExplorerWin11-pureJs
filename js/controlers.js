@@ -2,7 +2,7 @@ import showModal from "./modal.js";
 import * as repository from "./state.js";
 import * as render from "./ui.js";
 import * as services from "./services.js";
-import { translateErrors } from "./utils.js";
+import { translateErrors, sanitizeInput } from "./utils.js";
 export function openFolder(folderId) {
   if (folderId && repository.isFolder(folderId)) {
     repository.changeCurrentFolderId(folderId);
@@ -10,15 +10,7 @@ export function openFolder(folderId) {
     repository.changeCurrentFolderId(repository.getRootId());
   }
   clearSelected();
-  setTimeout(() => {
-    render.renderItemCount();
-    render.renderCountItemSelected();
-    render.renderNavOprationBTNs();
-    render.renderBreadcrumb();
-    render.renderCardView();
-    render.renderLeftTree();
-    render.renderNavigationBTN();
-  }, 20);
+  render.renderAllView();
 }
 export function getParentFolder() {
   const parentFolderId = repository.getItemParentId(
@@ -27,14 +19,7 @@ export function getParentFolder() {
   if (parentFolderId) {
     repository.changeCurrentFolderId(parentFolderId);
     clearSelected();
-    setTimeout(() => {
-      render.renderItemCount();
-      render.renderCountItemSelected();
-      render.renderBreadcrumb();
-      render.renderCardView();
-      render.renderLeftTree();
-      render.renderNavigationBTN();
-    }, 20);
+    render.renderAllView();
   }
 }
 export async function createNewFolder() {
@@ -49,13 +34,9 @@ export async function createNewFolder() {
   if (response?.ok) {
     clearSelected();
     saveData(repository.getAllData());
-    setTimeout(() => {
-      render.renderNavOprationBTNs();
-      render.renderCountItemSelected();
-      render.renderCardView();
-      render.renderLeftTree();
-    }, 20);
-  } else {
+    render.renderNavigationView();
+  }
+  if (response?.error) {
     render.showToast(translateErrors(response.error));
   }
 }
@@ -75,9 +56,7 @@ export function handleSelect(itemId) {
   } else {
     clearSelected();
   }
-  render.renderCardView();
-  render.renderNavOprationBTNs();
-  render.renderCountItemSelected();
+  render.renderSelectView();
 }
 export function toggleExpandTree(folderId) {
   const expanedIds = repository.getExpanedFolderIds();
@@ -103,43 +82,93 @@ export function handleRename() {
       console.log("rename item is successfully");
       saveData(repository.getAllData());
 
-      setTimeout(() => {
-        render.renderNavOprationBTNs();
-        render.renderBreadcrumb();
-        render.renderCardView();
-        render.renderLeftTree();
-        render.renderNavigationBTN();
-      }, 20);
+      render.renderMainViwe();
     } else {
       render.showToast(translateErrors(response.error));
     }
   });
 }
 export async function handleDelete() {
-  repository.getSelectedItemsId().forEach(async (itemId) => {
-    let response;
-    const title = await showModal({
-      title: "مطمعنی میخای پاک بشن؟",
-      placeholder: "برای حذف  بنویسید delete",
-      defaultValue: "delete",
-    });
-    if (title == "delete") {
+  const title = await showModal({
+    title: "حذف موارد انتخاب شده!",
+    placeholder: "برای حذف  بنویسید delete",
+    defaultValue: "delete",
+  });
+  if (title == "delete") {
+    repository.getSelectedItemsId().forEach(async (itemId) => {
+      let response;
+
       response = services.deleteItem(itemId);
+
+      if (response?.ok) {
+        saveData(repository.getAllData());
+        render.renderAllView();
+      }
+      if (response.error) {
+        render.showToast(translateErrors(response.error));
+      }
+    });
+  }
+}
+
+export function handleSearsh(input) {
+  const searchText = sanitizeInput(input.toString()).trim();
+  services.search(searchText);
+  render.renderMainViwe();
+}
+
+export function handleCopy() {
+  repository.clearItemIdisToCopy();
+  repository.changeTypeToMove(false);
+  repository.getSelectedItemsId().forEach((itemId) => {
+    repository.addItemIdisToCopy(itemId);
+  });
+}
+export function handleCut() {
+  repository.clearItemIdisToCopy();
+  repository.changeTypeToMove(true);
+  repository.getSelectedItemsId().forEach((itemId) => {
+    repository.addItemIdisToCopy(itemId);
+  });
+}
+export function handleCutBTN() {
+  handleCut();
+  render.renderAllView();
+}
+export function handleCopyBTN() {
+  handleCopy();
+  render.renderMainViwe();
+}
+export function handlePaste(targetFolderId) {
+  const items = repository.getItemIdisToCopy();
+  let response;
+  if (items.size > 0) {
+    if (repository.getTypeToMove() == "cut") {
+      items.forEach((itemId) => {
+        response = services.moveItem(targetFolderId, itemId);
+      });
+    } else {
+      items.forEach((itemId) => {
+        response = services.copyItem(targetFolderId, itemId);
+      });
     }
     if (response?.ok) {
       saveData(repository.getAllData());
-      setTimeout(() => {
-        render.renderNavOprationBTNs();
-        render.renderCountItemSelected();
-        render.renderCardView();
-        render.renderLeftTree();
-      }, 20);
-    } else {
+      repository.clearItemIdisToCopy();
+      render.renderAllView();
+    }
+    if (response?.error) {
       render.showToast(translateErrors(response.error));
     }
-  });
+  } else {
+    render.showToast(translateErrors("NON_ITEMS"));
+  }
 }
-export function handleSearsh() {}
-export function handleCopy() {}
-export function handleCut() {}
-export function handlePaste() {}
+export function handleDrag(itemId) {
+  repository.clearItemIdisToCopy();
+  handleCut();
+  repository.addItemIdisToCopy(itemId);
+}
+export function handleDrop(folderId) {
+  handlePaste(folderId);
+}

@@ -1,0 +1,335 @@
+/* ===== MODAL STYLES - Windows 11 Light Theme ===== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+  animation: winOverlayFadeIn 0.2s ease;
+}
+
+@keyframes winOverlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes winModalSlideIn {
+  from {
+    transform: scale(0.96) translateY(-8px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes winModalSlideOut {
+  from {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.96) translateY(8px);
+    opacity: 0;
+  }
+}
+
+.modal-container {
+  font-family: inherit;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
+  max-width: 480px;
+  width: 100%;
+  padding: 0;
+  animation: winModalSlideIn 0.2s ease forwards;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px 12px;
+  border-bottom: none;
+}
+
+.modal-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+  color: #666666;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.modal-close-btn:hover {
+  background: #e6e6e6;
+  color: #1a1a1a;
+  transform: none;
+}
+
+.modal-close-btn:active {
+  background: #d0d0d0;
+  transform: scale(0.92);
+}
+
+.modal-body {
+  padding: 4px 24px 24px;
+}
+
+.modal-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #666666;
+  margin-bottom: 6px;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  border: 1.5px solid #d0d0d0;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+  background: #ffffff;
+  color: #1a1a1a;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.modal-input:focus {
+  border-color: #0078d450;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.15);
+}
+
+.modal-input::placeholder {
+  color: #999999;
+}
+
+.modal-input.error {
+  border-color: #d13438;
+  background: #fef6f6;
+}
+
+.modal-input.error:focus {
+  box-shadow: 0 0 0 3px rgba(209, 52, 56, 0.15);
+}
+
+.modal-error {
+  color: #d13438;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 6px;
+  display: none;
+  padding: 4px 0;
+  background: transparent;
+  border-radius: 0;
+  border-right: none;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 24px 20px;
+  border-top: none;
+  background: transparent;
+}
+
+.modal-footer .btn {
+  min-width: 84px;
+  justify-content: center;
+  font-family: inherit;
+}
+
+/* Windows 11 Button Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: transparent;
+  color: #1a1a1a;
+  box-shadow: none;
+  letter-spacing: -0.01em;
+}
+
+.btn:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: #0078d4;
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.btn-primary:hover {
+  background: #005a9e;
+  box-shadow: 0 2px 8px rgba(0, 120, 212, 0.25);
+}
+
+.btn-primary:active {
+  background: #004a8e;
+  box-shadow: 0 1px 4px rgba(0, 120, 212, 0.2);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #1a1a1a;
+}
+
+.btn-secondary:hover {
+  background: #e6e6e6;
+  box-shadow: none;
+}
+
+.btn-secondary:active {
+  background: #d0d0d0;
+}
+
+/* Windows 11 Specific - Focus ring for buttons */
+.btn:focus-visible,
+.modal-close-btn:focus-visible,
+.modal-input:focus-visible {
+  outline: 2px solid #0078d450;
+  outline-offset: 2px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .modal-overlay {
+    padding: 12px;
+    align-items: center;
+  }
+
+  .modal-container {
+    margin: 0;
+    max-width: 100%;
+    border-radius: 10px;
+  }
+
+  .modal-header {
+    padding: 16px 18px 10px;
+  }
+
+  .modal-title {
+    font-size: 15px;
+  }
+
+  .modal-body {
+    padding: 4px 18px 18px;
+  }
+
+  .modal-footer {
+    padding: 10px 18px 16px;
+    gap: 6px;
+  }
+
+  .modal-footer .btn {
+    min-width: 72px;
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+
+  .modal-close-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 400px) {
+  .modal-container {
+    border-radius: 8px;
+  }
+
+  .modal-title {
+    font-size: 14px;
+  }
+
+  .modal-input {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
+  .modal-body {
+    padding: 4px 14px 14px;
+  }
+
+  .modal-footer {
+    flex-direction: column-reverse;
+  }
+
+  .modal-footer .btn {
+    width: 100%;
+    min-width: unset;
+    padding: 10px 16px;
+  }
+}
+
+/* High contrast / reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay {
+    animation: none;
+  }
+
+  .modal-container {
+    animation: none;
+  }
+
+  .modal-close-btn:hover {
+    transform: none;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+}

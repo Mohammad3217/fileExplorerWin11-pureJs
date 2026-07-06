@@ -6,6 +6,8 @@ const state = {
     searchedText: "",
     selectedItemsId: new Set(),
     expandedFolderIds: new Set(),
+    moveType: "copy",
+    itemIdisToCopy: new Set(),
   },
 };
 function initializeState() {
@@ -93,6 +95,7 @@ export function getItemParentId(id) {
 export function getChildren(itemId) {
   return getItem(itemId)?.children;
 }
+
 export function hasChildName(parentId, name) {
   return getChildren(parentId).some((id) => getItemName(id) === name);
 }
@@ -107,6 +110,23 @@ export function recerciveRemoveItem(itemId) {
     recerciveRemoveItem(id);
   });
   removeItem(itemId);
+}
+export function recerciveCopyItem(itemId, targetFolderId) {
+  const item = getItem(itemId);
+  const newItemId = addItem(
+    item?.itemType,
+    targetFolderId,
+    item?.itemName,
+    item.icon,
+  );
+  let newChildIdis = [];
+  if (item?.children) {
+    newChildIdis = item.children.map((childId) =>
+      recerciveCopyItem(childId, newItemId),
+    );
+    newChildIdis.forEach((newChildId) => addChild(newItemId, newChildId));
+  }
+  return newItemId;
 }
 //////////////end helper////////////////
 //////////////ui api///////
@@ -145,6 +165,25 @@ export function addSelectedItem(itemId) {
 }
 export function addExpandedFolder(itemId) {
   state.ui.expandedFolderIds.add(itemId);
+}
+export function getItemIdisToCopy() {
+  return state.ui.itemIdisToCopy;
+}
+export function clearItemIdisToCopy() {
+  return state.ui.itemIdisToCopy.clear();
+}
+export function addItemIdisToCopy(itemId) {
+  state.ui.itemIdisToCopy.add(itemId);
+}
+export function changeTypeToMove(yes = false) {
+  if (yes) {
+    state.ui.moveType = "cut";
+  } else {
+    state.ui.moveType = "copy";
+  }
+}
+export function getTypeToMove(){
+  return state.ui.moveType
 }
 
 //////////////end ui api///////

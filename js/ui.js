@@ -1,4 +1,5 @@
 import * as repository from "./state.js";
+import * as services from "./services.js";
 const navigationBTNs = document.getElementById("navigationBTNs");
 export function renderNavigationBTN() {
   const div = document.createElement("div");
@@ -26,7 +27,7 @@ const navOprationBTNs = document.getElementById("navOprationBTNs");
 export function renderNavOprationBTNs() {
   navOprationBTNs.style.opacity = repository.getSelectedItemsId().size
     ? 1
-    : 0.4;
+    : 0.3;
 }
 
 function createExpandableTree(container, treeData, options = {}) {
@@ -130,7 +131,7 @@ function createExpandableTree(container, treeData, options = {}) {
 
   // ساخت ریشه (root)
   const rootWrapper = document.createElement("div");
-  rootWrapper.className = "relative overflow-y-scroll ";
+  rootWrapper.className = "relative overflow-y-auto max-h-[60vh] ";
 
   // ریشه همیشه باز باشد
   const rootCheckbox = document.createElement("input");
@@ -221,33 +222,35 @@ export function renderNetWorkTree() {
 }
 
 const cardViewElement = document.getElementById("cardView");
-export function renderCardView() {
-  const currentFolderId = repository.getCurrentFolderId();
-  const currentFolderChilds = repository.getChildren(currentFolderId);
-  if (currentFolderChilds?.length > 0) {
+
+export function renderCardView(childArray = []) {
+  if (childArray?.length > 0) {
     const cardView = document.createElement("div");
     cardView.className =
-      "grid grid-cols-[repeat(auto-fill,minmax(100px,1fr))] my-8 gap-4";
+      "grid grid-cols-[repeat(auto-fill,minmax(100px,1fr))] t-4 mb-8 gap-4";
 
-    const cards = repository
-      .getChildren(currentFolderId)
-      ?.map((childId) => createCard(childId));
+    const cards = childArray?.map((childId) => createCard(childId));
     cardView.replaceChildren(...cards);
     cardViewElement.replaceChildren(cardView);
   } else {
     const emptyView = document.createElement("div");
     emptyView.className = " flex justify-center  my-8 items-center";
-    emptyView.textContent = "پوشه خالی است";
+    emptyView.textContent = " موردی وجود ندارد";
     cardViewElement.replaceChildren(emptyView);
   }
 }
 function createCard(childId) {
   const data = repository.getItem(childId);
   const selected = repository.getSelectedItemsId();
+  const itemIdisToCopy = repository.getItemIdisToCopy();
   const cardItem = document.createElement("div");
+  cardItem.draggable=true
+  cardItem.setAttribute("data-context", "file");
+  cardItem.setAttribute("data-type", "file");
   cardItem.id = `cardItem_${data.id}`;
-  cardItem.className = `folder border  p-3 rounded flex flex-col items-center text-center cursor-pointer group transition-all duration-150 
-    ${selected.has(data.id) ? " bg-winSelected/50 hover:bg-winSelected/70 border-winSelected" : "border-transparent hover:border-winBorder hover:bg-winHover/50"}`;
+  cardItem.className = `context-trigger folder border  p-3 rounded flex flex-col items-center text-center cursor-pointer group transition-all duration-150 
+    ${selected.has(data.id) ? " bg-winSelected/50 hover:bg-winSelected/70 border-winSelected" : "border-transparent hover:border-winBorder hover:bg-winHover/50"}
+    ${itemIdisToCopy.has(data.id) && repository.getTypeToMove() == "cut" ? "opacity-50 " : "opacity-100"}`;
   const icon = document.createElement("div");
   if (data?.icon) {
     if (data?.icon.startsWith("<")) {
@@ -386,20 +389,40 @@ export function renderCountItemSelected() {
   countItemSelected.textContent = `Selected ${repository.getSelectedItemsId()?.size || 0} item`;
 }
 const toast = document.getElementById("toast");
+const toastText = document.getElementById("toast-text");
 export function showToast(message) {
-  console.log(message);
+  toastText.textContent = message;
   toast.style.height = "36px";
   setTimeout(() => {
     toast.style.height = "0px";
-  }, 5000);
+  }, 8000);
 }
 // //////////first render ????????????
-renderCardView();
-renderNavOprationBTNs();
-// renderQuickAccessTree()
-renderLeftTree();
-renderItemCount();
-renderCountItemSelected();
-// renderNetWorkTree()
-renderBreadcrumb();
-renderNavigationBTN();
+renderAllView();
+
+export function renderAllView() {
+  renderItemCount();
+  renderCountItemSelected();
+  renderNavOprationBTNs();
+  renderBreadcrumb();
+  renderCardView(services.getVisibleItems());
+  renderLeftTree();
+  renderNavigationBTN();
+}
+export function renderNavigationView() {
+  renderNavOprationBTNs();
+  renderCountItemSelected();
+  renderCardView(services.getVisibleItems());
+  renderLeftTree();
+}
+export function renderSelectView() {
+  renderCardView(services.getVisibleItems(false));
+  renderNavOprationBTNs();
+  renderCountItemSelected();
+  renderItemCount();
+}
+export function renderMainViwe() {
+  renderItemCount();
+  renderCardView(services.getVisibleItems());
+  renderLeftTree();
+}

@@ -14,7 +14,7 @@ const ModalManager = {
     // Create modal
     this.modal = document.createElement("div");
     this.modal.className = "modal-container";
-
+    this.modal.style.direction = "rtl";
     this.modal.innerHTML = `
       <div class="modal-header">
         <h3 class="modal-title">Enter Title</h3>

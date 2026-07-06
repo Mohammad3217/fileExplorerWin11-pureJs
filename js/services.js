@@ -51,9 +51,61 @@ export function deleteItem(itemId) {
   }
   return { ok: true };
 }
-function copyItem() {}
-function pasteItems() {}
-function search() {}
+export function copyItem(targetFolderId, itemId) {
+  if (typeof targetFolderId != "string" || typeof itemId != "string")
+    return { ok: false, error: "INVALID_ARGIUMENTS" };
+  if (!repository.getItem(targetFolderId) || !repository.getItem(itemId))
+    return { ok: false, error: "INVALID_ID" };
+  if (!repository.isFolder(targetFolderId))
+    return { ok: false, error: "NOT_FOLDDER" };
+  if (targetFolderId === itemId) return { ok: false, error: "INVALID_TARGET" };
+  if (repository.hasChildName(targetFolderId, repository.getItemName(itemId)))
+    return { ok: false, error: "ALRADY_EXIST" };
+  if (repository.getChildren(itemId)?.length) {
+    const newItemId=repository.recerciveCopyItem(itemId,targetFolderId)
+    repository.addChild(targetFolderId,newItemId)
+  } else {
+    const item=repository.getItem(itemId)
+    const newItemId=repository.addItem(item?.itemType,targetFolderId,item?.itemName,item.icon)
+    repository.addChild(targetFolderId,newItemId)
+  }
+  return {ok:true}
+}
+export function search(searchText) {
+  if (searchText) {
+    repository.changeSearchedText(searchText);
+  } else {
+    repository.changeSearchedText("");
+  }
+}
+let cachedItem = [];
+export function getVisibleItems(needRefrash = true) {
+  if (!needRefrash) {
+    return cachedItem;
+  }
+  const sortIdis = (a, b) => {
+    const itemA = repository.getItem(a);
+    const itemB = repository.getItem(b);
+    if (itemA.itemType != itemB.itemType) {
+      return itemA.itemType == "folder" ? -1 : 1;
+    }
+    return itemA.itemName.localeCompare(itemB.itemName);
+  };
+  let idis = [...repository.getChildren(repository.getCurrentFolderId())];
+  const searchedText = repository.getSearchedText();
+  if (searchedText) {
+    idis = idis
+      .filter((id) =>
+        repository
+          .getItemName(id)
+          .toLocaleLowerCase()
+          .includes(searchedText.toLocaleLowerCase()),
+      )
+      .sort(sortIdis);
+  }
+  cachedItem = idis;
+  return idis.sort(sortIdis);
+}
 //////////////////////tests
 createFolder(repository.getRootId(), "Desktop");
 createFolder(repository.getRootId(), "Downloads");
@@ -65,8 +117,7 @@ let movie;
 // let Movie3 = createFolder(repository.getRootId(), "Movie3");
 // let Movie4 = createFolder(repository.getRootId(), "Movie4");
 // console.log(movie);
-if (movie&&movie?.id) {
-  
+if (movie && movie?.id) {
   console.log(moveItem(movie?.id, Movie1?.id));
   console.log(moveItem(movie?.id, Movie2?.id));
   console.log(moveItem(movie?.id, Movie3?.id));
@@ -75,4 +126,4 @@ if (movie&&movie?.id) {
   repository.addExpandedFolder(movie?.id);
   console.log(movie);
 }
-saveData(repository.getAllData())
+saveData(repository.getAllData());
