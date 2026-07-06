@@ -1,3 +1,28 @@
+/* استایل‌های تکمیلی برای شبیه‌سازی دقیق‌تر */
+body {
+  background-color: #202020;
+  font-family:
+    "Segoe UI",
+    "Vazirmatn",
+    -apple-system,
+    BlinkMacSystemFont,
+    Roboto,
+    sans-serif;
+}
+.win-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.win-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.win-scrollbar::-webkit-scrollbar-thumb {
+  background: #cdcdcd;
+  border-radius: 4px;
+}
+.win-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #a6a6a6;
+}
 .tree-toggle {
   display: none;
 }
@@ -68,13 +93,12 @@
   background: #e5e7eb; /* gray-200 */
 }
 
-
 /* فضای داخلی برای تو رفتگی (indent) */
 .nested-content {
   padding-left: 1.25rem; /* pr-5 */
 }
 
-.ondrag{
+.ondrag {
   transform: scale(1.05);
   background-color: #d4e3f777;
 }

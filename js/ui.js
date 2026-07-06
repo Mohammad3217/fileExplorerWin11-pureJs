@@ -192,7 +192,7 @@ export function renderLeftTree() {
     leftTree,
     repository.getChildren(repository.getRootId()),
     {
-      rootTitle: "this Pc",
+      rootTitle: "This PC",
       rootIcon: "images/this-pc.png",
       openItems: repository.getExpanedFolderIds(), // این موارد باز خواهند بود
     },

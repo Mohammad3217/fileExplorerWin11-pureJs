@@ -49,33 +49,6 @@
         },
       };
     </script>
-    <style>
-      /* استایل‌های تکمیلی برای شبیه‌سازی دقیق‌تر */
-      body {
-        background-color: #202020;
-        font-family:
-          "Segoe UI",
-          "Vazirmatn",
-          -apple-system,
-          BlinkMacSystemFont,
-          Roboto,
-          sans-serif;
-      }
-      .win-scrollbar::-webkit-scrollbar {
-        width: 8px;
-        height: 8px;
-      }
-      .win-scrollbar::-webkit-scrollbar-track {
-        background: transparent;
-      }
-      .win-scrollbar::-webkit-scrollbar-thumb {
-        background: #cdcdcd;
-        border-radius: 4px;
-      }
-      .win-scrollbar::-webkit-scrollbar-thumb:hover {
-        background: #a6a6a6;
-      }
-    </style>
   </head>
   <body
     class="flex flex-col items-center justify-center min-h-screen p-4 select-none text-winText text-sm"
@@ -93,12 +66,69 @@
             class="bg-winBg border-t border-x border-winBorder rounded-t-md px-4 h-full flex items-center space-x-2 text-xs"
           >
             <div
-              class="w-4 h-4 border border-dashed border-amber-500 text-[9px] flex items-center justify-center text-amber-600 font-bold"
+              class="w-4 h-4 flex items-center justify-center"
               title="Document Icon"
             >
-              Doc
+              <svg
+                data-name="Capa 2"
+                xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 106.63 104.31"
+              >
+                <defs>
+                  <linearGradient
+                    id="a"
+                    data-name="Degradado sin nombre 57"
+                    x1="53.32"
+                    y1="84.9"
+                    x2="53.32"
+                    y2="62.39"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop offset="0" stop-color="#f0b92d" />
+                    <stop offset=".43" stop-color="#f5c548" />
+                    <stop offset="1" stop-color="#feda74" />
+                  </linearGradient>
+                  <linearGradient
+                    id="b"
+                    data-name="Degradado sin nombre 57"
+                    x1="53.31"
+                    x2="53.31"
+                    y2="9.07"
+                    xlink:href="#a"
+                  />
+                  <linearGradient
+                    id="c"
+                    data-name="Degradado sin nombre 17"
+                    x1="26.19"
+                    y1="17.93"
+                    x2="26.19"
+                    y2="0"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop offset="0" stop-color="#d18b00" />
+                    <stop offset=".16" stop-color="#d59100" />
+                    <stop offset=".54" stop-color="#dd9b00" />
+                    <stop offset="1" stop-color="#e09f00" />
+                  </linearGradient>
+                </defs>
+                <g data-name="Capa 3">
+                  <path
+                    d="M35.71 62.39V84.9h35.22V62.39z"
+                    style="fill: url(#a)"
+                  />
+                  <path
+                    d="M 106.63 14.91 v 64.14 c 0 3.23 -2.62 5.85 -5.85 5.85 V 84.9 H 5.85 C 2.62 84.9 0 82.28 0 79.05 V 17.93 h 41.12 c 0.95 0 1.88 -0.31 2.64 -0.89 c 0.06 -0.04 0.12 -0.09 0.18 -0.14 l 0.12 -0.11 l 8.31 -7.72 h 48.41 a 5.84 5.84 0 0 1 5.84 5.84 Z "
+                    style="fill: url(#b)"
+                  />
+                  <path
+                    d="m52.38 9.07-8.31 7.71c-.1.1-.2.18-.3.26-.76.58-1.69.89-2.64.89H0V6.05C0 2.71 2.71 0 6.05 0h34.08c1.73 0 3.4.66 4.67 1.84 2.53 2.41 5.05 4.82 7.58 7.23"
+                    style="fill: url(#c)"
+                  />
+                </g>
+              </svg>
             </div>
-            <span class="text-winText font-medium">Documents</span>
+            <span class="text-winText font-medium">This PC</span>
             <button
               class="hover:bg-winHover p-0.5 rounded text-winSecondaryText"
             >
@@ -248,22 +278,7 @@
                 ></path>
               </svg>
             </button>
-            <!-- ////////////loading button///////////// -->
-            <!-- <button class=" p-1.5 hover:bg-winHover rounded text-winText group">
-            <svg
-            class="w-4 h-4 animate-spin text-winAccent group-hover:text-winText"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="1.5"
-              stroke="currentColor"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"
-              />
-            </svg>
-          </button> -->
+
             <!-- //////////////////// -->
           </div>
           <div class="h-5 w-[1px] bg-winBorder mx-1"></div>
@@ -639,93 +654,9 @@
         <div
           class="w-1/3 max-w-[250px] bg-[#fafafa] border-r border-winBorder overflow-y-auto p-2 win-scrollbar flex flex-col space-y-0.5 shrink-0 select-none"
         >
-          <!-- <div 
-            class="flex items-center space-x-2 space-x-reverse px-2 py-1 text-xs font-semibold text-winSecondaryText"
-          >
-            <svg
-              class="w-3 h-3 text-amber-500 fill-amber-500"
-              viewBox="0 0 20 20"
-            >
-              <path
-                d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"
-              ></path>
-            </svg>
-            <span>Quick access</span>
-          </div>
-
-          <div
-            class="flex items-center space-x-2 space-x-reverse px-4 py-1 rounded cursor-pointer hover:bg-winHover text-xs"
-          >
-            <div
-              class="w-4 h-4 border border-dashed border-blue-400 text-[8px] flex items-center justify-center text-blue-600 font-bold"
-              title="Desktop Icon"
-            >
-              Desk
-            </div>
-            <span>Desktop</span>
-          </div>
-
-          <div
-            class="flex items-center space-x-2 space-x-reverse px-4 py-1 rounded cursor-pointer hover:bg-winHover text-xs"
-          >
-            <div
-              class="w-4 h-4 border border-dashed border-green-500 text-[8px] flex items-center justify-center text-green-600 font-bold"
-              title="Downloads Icon"
-            >
-              Down
-            </div>
-            <span>Downloads</span>
-          </div>
-
-          <div
-            class="flex items-center space-x-2 space-x-reverse px-4 py-1 rounded cursor-pointer bg-winSelected text-xs font-medium"
-          >
-            <div
-              class="w-4 h-4 border border-dashed border-amber-500 text-[8px] flex items-center justify-center text-amber-600 font-bold"
-              title="Documents Icon"
-            >
-              Doc
-            </div>
-            <span>Documents</span>
-          </div> -->
           <div class="" id="cuickAccessTree"></div>
           <div class="my-1 border-t border-winBorder opacity-60"></div>
-          <div id="leftTree">
-            <!-- <div
-              class="flex items-center space-x-2 space-x-reverse px-2 py-1 text-xs font-semibold text-winSecondaryText"
-            >
-              <div
-                class="w-3.5 h-3.5   flex items-center justify-center"
-                title="This PC Icon"
-              >
-                <img class="object-cover me-1 -mt-1" src="images/this-pc.png"/>
-              </div>
-              <span>This PC</span>
-            </div>
-
-            <div
-              class="flex items-center space-x-2 space-x-reverse px-4 py-1 rounded cursor-pointer hover:bg-winHover text-xs"
-            >
-              <div class="w-3.5 h-3.5 flex items-center justify-center"
-                title="Hard Drive Icon"
-              >
-                <img class="object-cover me-1 -mt-1" src="images/hard-drive-icon.png" />
-              </div>
-              <span>Local Disk (C:)</span>
-            </div>
-
-            <div
-              class="flex items-center space-x-2 space-x-reverse px-4 py-1 rounded cursor-pointer hover:bg-winHover text-xs"
-            >
-              <div
-                class="w-4 h-4 border border-dashed border-slate-500 text-[8px] flex items-center justify-center text-slate-600 font-bold"
-                title="Hard Drive Icon"
-              >
-                HDD
-              </div>
-              <span>Local Disk (D:)</span>
-            </div> -->
-          </div>
+          <div id="leftTree"></div>
 
           <div class="my-1 border-t border-winBorder opacity-60"></div>
 
@@ -733,10 +664,10 @@
             class="flex items-center space-x-2 space-x-reverse px-2 py-1 rounded cursor-pointer hover:bg-winHover text-xs font-semibold text-winSecondaryText"
           >
             <div
-              class="w-4 h-4 border border-dashed border-teal-500 text-[8px] flex items-center justify-center text-teal-600 font-bold"
+              class="w-4 h-4 me-2 flex items-center justify-center"
               title="Network Icon"
             >
-              Net
+              <img src="images/networks.png" alt="" />
             </div>
             <span>Network</span>
           </div>
@@ -874,90 +805,7 @@
             </div>
           </div> -->
           <!-- ////////card view ///////// -->
-          <div id="cardView">
-            <div class="mt-4 mb-8">
-              <h3
-                class="text-xs font-semibold text-winSecondaryText mb-3 border-b border-winBorder pb-1"
-              >
-                Grid View (نمایش کارتی/آیکون‌های بزرگ)
-              </h3>
-              <div
-                class="grid animate-pulse grid-cols-[repeat(auto-fill,minmax(100px,1fr))] gap-4"
-              >
-                <div
-                  class="border border-transparent hover:border-winBorder hover:bg-winHover/50 p-3 rounded flex flex-col items-center text-center cursor-pointer group transition-all duration-150"
-                >
-                  <div
-                    class="w-12 h-12 bg-[#f7b731] rounded-md shadow-sm flex items-center justify-center mb-2"
-                  >
-                    <svg
-                      class="w-8 h-8 text-white"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"
-                      ></path>
-                    </svg>
-                  </div>
-                  <span class="text-xs text-winText font-normal truncate w-full"
-                    >Project Alpha</span
-                  >
-                  <span class="text-[10px] text-winSecondaryText"
-                    >پوشه فایل</span
-                  >
-                </div>
-
-                <div
-                  class="border border-winBorder bg-winSelected/30 p-3 rounded flex flex-col items-center text-center cursor-pointer group transition-all duration-150"
-                >
-                  <div
-                    class="w-12 h-12 bg-red-600 rounded-md shadow-sm flex items-center justify-center text-white font-bold text-sm mb-2"
-                  >
-                    PDF
-                  </div>
-                  <span class="text-xs text-winText font-normal truncate w-full"
-                    >Annual_Report.pdf</span
-                  >
-                  <span class="text-[10px] text-winSecondaryText"
-                    >2.4 مگابایت</span
-                  >
-                </div>
-
-                <div
-                  class="border border-transparent hover:border-winBorder hover:bg-winHover/50 p-3 rounded flex flex-col items-center text-center cursor-pointer group transition-all duration-150"
-                >
-                  <div
-                    class="w-12 h-12 bg-blue-500 rounded-md shadow-sm flex items-center justify-center text-white font-bold text-sm mb-2"
-                  >
-                    IMG
-                  </div>
-                  <span class="text-xs text-winText font-normal truncate w-full"
-                    >Mockup_v2.png</span
-                  >
-                  <span class="text-[10px] text-winSecondaryText"
-                    >1.2 مگابایت</span
-                  >
-                </div>
-
-                <div
-                  class="border border-transparent hover:border-winBorder hover:bg-winHover/50 p-3 rounded flex flex-col items-center text-center cursor-pointer group transition-all duration-150"
-                >
-                  <div
-                    class="w-12 h-12 bg-gray-400 rounded-md shadow-sm flex items-center justify-center text-white font-bold text-sm mb-2"
-                  >
-                    TXT
-                  </div>
-                  <span class="text-xs text-winText font-normal truncate w-full"
-                    >todo_list.txt</span
-                  >
-                  <span class="text-[10px] text-winSecondaryText"
-                    >15 کیلوبایت</span
-                  >
-                </div>
-              </div>
-            </div>
-          </div>
+          <div id="cardView"></div>
           <!-- ////////loading view ///////// -->
         </div>
         <!-- ////////main view end//////////// -->
@@ -1051,13 +899,13 @@
       <div class="my-1 border-t border-winBorder/60"></div>
 
       <div
-        class="px-3 py-1.5  hover:bg-winHover cursor-pointer opacity-40"
+        class="px-3 py-1.5 hover:bg-winHover cursor-pointer opacity-40"
         data-action="paste"
       >
         Paste
       </div>
       <div
-        class="px-3 py-1.5 hover:bg-winHover cursor-pointer "
+        class="px-3 py-1.5 hover:bg-winHover cursor-pointer"
         data-action="properties"
       >
         Properties
