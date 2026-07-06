@@ -118,24 +118,24 @@ export function handleSearsh(input) {
 }
 
 export function handleCopy() {
-  repository.clearItemIdisToCopy();
   repository.changeTypeToMove(false);
   repository.getSelectedItemsId().forEach((itemId) => {
     repository.addItemIdisToCopy(itemId);
   });
 }
 export function handleCut() {
-  repository.clearItemIdisToCopy();
   repository.changeTypeToMove(true);
   repository.getSelectedItemsId().forEach((itemId) => {
     repository.addItemIdisToCopy(itemId);
   });
 }
 export function handleCutBTN() {
+  repository.clearItemIdisToCopy();
   handleCut();
   render.renderAllView();
 }
 export function handleCopyBTN() {
+  repository.clearItemIdisToCopy();
   handleCopy();
   render.renderMainViwe();
 }
@@ -154,7 +154,6 @@ export function handlePaste(targetFolderId) {
     }
     if (response?.ok) {
       saveData(repository.getAllData());
-      repository.clearItemIdisToCopy();
       render.renderAllView();
     }
     if (response?.error) {
@@ -171,4 +170,5 @@ export function handleDrag(itemId) {
 }
 export function handleDrop(folderId) {
   handlePaste(folderId);
+  repository.clearItemIdisToCopy();
 }

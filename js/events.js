@@ -83,12 +83,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 document.addEventListener("dragstart", (e) => {
   const folderInView = e.target.closest(".folder");
-
   controlers.handleDrag(folderInView.id.split("_")[1]);
-  e.dataTransfer.setData(
-    "text/plain",
-    JSON.stringify([...repository.getItemIdisToCopy()]),
-  );
 });
 document.addEventListener("dragover", (e) => {
   e.preventDefault();
@@ -106,11 +101,7 @@ document.addEventListener("dragleave", (e) => {
 document.addEventListener("drop", (e) => {
   e.preventDefault();
   const folderInView = e.target.closest(".folder");
-  const data = JSON.parse(e.dataTransfer.getData("text/plain"));
-
-  if (data && folderInView) {
-    data.forEach((itemId) => {
-      controlers.handleDrop(folderInView.id.split("_")[1]);
-    });
+  if (folderInView) {
+    controlers.handleDrop(folderInView.id.split("_")[1]);
   }
 });
